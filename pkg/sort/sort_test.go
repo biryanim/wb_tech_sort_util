@@ -136,12 +136,10 @@ func TestSorter(t *testing.T) {
 		t.Run(test.name, func(t *testing.T) {
 			sortable := Sorter{Lines: test.lines, Options: test.options}
 
-			// Создаем копию для сортировки
 			lines := make([]string, len(test.lines))
 			copy(lines, test.lines)
 			sortable.Lines = lines
 
-			// Сортируем
 			for i := 0; i < len(lines); i++ {
 				for j := i + 1; j < len(lines); j++ {
 					sortable.Lines = lines

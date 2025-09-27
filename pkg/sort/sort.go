@@ -8,6 +8,7 @@ import (
 	"strings"
 )
 
+// Options parameters for sort
 type Options struct {
 	Column              int
 	NumericSort         bool
@@ -24,6 +25,7 @@ var monthOrder = map[string]int{
 	"Jul": 7, "Aug": 8, "Sep": 9, "Oct": 10, "Nov": 11, "Dec": 12,
 }
 
+// ReadLines read lines from reader
 func ReadLines(reader io.Reader) ([]string, error) {
 	var lines []string
 	scanner := bufio.NewScanner(reader)
@@ -34,6 +36,7 @@ func ReadLines(reader io.Reader) ([]string, error) {
 	return lines, scanner.Err()
 }
 
+// GetColumn get column from line
 func GetColumn(line string, column int) string {
 	if column == 0 {
 		return line
@@ -46,6 +49,7 @@ func GetColumn(line string, column int) string {
 	return fields[column-1]
 }
 
+// CleanLineFromTrailingBlanks remove trailing blanks from line
 func CleanLineFromTrailingBlanks(line string, ignoreBlank bool) string {
 	if ignoreBlank {
 		return strings.TrimRight(line, " \t ")
@@ -55,6 +59,7 @@ func CleanLineFromTrailingBlanks(line string, ignoreBlank bool) string {
 
 var humanSizeRegex = regexp.MustCompile(`^(\d+(?:\.\d+)?)\s*([KMGTPE]?)B?$`)
 
+// ParseHumanSize convert human size into bytes
 func ParseHumanSize(s string) (float64, error) {
 	s = strings.TrimSpace(strings.ToUpper(s))
 	matches := humanSizeRegex.FindStringSubmatch(s)
@@ -81,6 +86,7 @@ func ParseHumanSize(s string) (float64, error) {
 	return num * multipliers[suffix], nil
 }
 
+// Sorter lines with sort parameters
 type Sorter struct {
 	Lines   []string
 	Options Options
@@ -152,6 +158,7 @@ func (s *Sorter) Less(i, j int) bool {
 	return result
 }
 
+// RemoveDuplicates remove duplicates from lines
 func RemoveDuplicates(lines []string) []string {
 	if len(lines) == 0 {
 		return lines
@@ -167,6 +174,7 @@ func RemoveDuplicates(lines []string) []string {
 	return result
 }
 
+// CheckSorted check if lines sorted
 func CheckSorted(lines []string, options Options) bool {
 	if len(lines) <= 1 {
 		return true
